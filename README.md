@@ -2,8 +2,8 @@
 
 ## Project links (for the reviewer)
 
-- **W&B project (public):** https://wandb.ai/<YOUR_WANDB_ENTITY>/nyc_airbnb
-- **GitHub repository:** https://github.com/<YOUR_GITHUB_USERNAME>/Project-Build-an-ML-Pipeline-Starter
+- **W&B project (public):** https://wandb.ai/josephgeli-western-governors-university/nyc_airbnb
+- **GitHub repository:** https://github.com/JoeG17/Project-Build-an-ML-Pipeline-Starter
 
 ## Pipeline overview
 
