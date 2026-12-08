@@ -1,4 +1,31 @@
 # Build an ML Pipeline for Short-Term Rental Prices in NYC
+
+## Project links (for the reviewer)
+
+- **W&B project (public):** https://wandb.ai/<YOUR_WANDB_ENTITY>/nyc_airbnb
+- **GitHub repository:** https://github.com/<YOUR_GITHUB_USERNAME>/Project-Build-an-ML-Pipeline-Starter
+
+## Pipeline overview
+
+| Step | Where | What it does | Output artifact |
+|---|---|---|---|
+| `download` | `components/get_data` | Fetches the raw sample | `sample.csv` (raw_data) |
+| `basic_cleaning` | `src/basic_cleaning` | Drops price outliers and parses dates; from release 1.0.1 also drops rows outside NYC | `clean_sample.csv` (clean_sample) |
+| `data_check` | `src/data_check` | Pytest data tests, incl. KL drift vs. the `reference` sample, row count and price range | none |
+| `data_split` | `components/train_val_test_split` | Splits into train+validation and test | `trainval_data.csv`, `test_data.csv` |
+| `train_random_forest` | `src/train_random_forest` | Builds the sklearn inference pipeline, fits it, logs `r2` and `mae` | `random_forest_export` (model_export) |
+| `test_regression_model` | `components/test_regression_model` | Scores the `prod` model on the test set (run explicitly) | none |
+
+All parameters come from `config.yaml` through Hydra; nothing is hard-coded in `main.py`.
+
+## Future improvements
+
+- Richer cleaning and feature engineering (e.g. distance to Manhattan, log-price target, more TF-IDF features).
+- Try other regressors (gradient boosting such as LightGBM or XGBoost) as a separate training step selectable from `config.yaml`.
+- Use a W&B sweep or a wider Hydra grid for hyperparameter search.
+- Add CI that runs the data tests and a smoke run of the pipeline on every pull request.
+
+## Original instructions
 You are working for a property management company renting rooms and properties for short periods of 
 time on various rental platforms. You need to estimate the typical price for a given property based 
 on the price of similar properties. Your company receives new data in bulk every week. The model needs 
